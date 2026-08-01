@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PUB Vehicle Location Detection — student dashboard" />
+  <title>Student Dashboard · PUB Vehicle Location Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./style1/styles.css" />
+</head>
+<body>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-control" />
+
+  <div class="shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icon.png" alt="PUB logo" />
+        <span>PUB Bus Tracking</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">RI</div>
+        <div class="profile-info">
+          <strong>Rafiq Islam</strong>
+          <span>CSE-2026-014 · 32nd Batch</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#" class="side-link active" data-target="panel-map">
+          <span class="side-icon">◎</span> Live Map
+        </a>
+        <a href="#" class="side-link" data-target="panel-alerts">
+          <span class="side-icon">✉</span> Bus Alerts
+          <span class="side-badge" id="alert-count">3</span>
+        </a>
+        <a href="#" class="side-link" data-target="panel-notices">
+          <span class="side-icon">◆</span> Admin Notices
+        </a>
+        <a href="#" class="side-link" data-target="panel-report">
+          <span class="side-icon">▤</span> Bus Report
+        </a>
+        <a href="#" class="side-link" data-target="panel-directory">
+          <span class="side-icon">▥</span> Driver Directory
+        </a>
+        <a href="#" class="side-link">
+          <span class="side-icon">⚙</span> Settings
+        </a>
+      </nav>
+
+      <a href="../index.html" class="sign-out">⏻ Sign out</a>
+    </aside>
+
+    <label for="nav-toggle" class="nav-scrim"></label>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+      <header class="topbar">
+        <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </label>
+
+        <div class="topbar-title">
+          <p class="eyebrow">STUDENT DASHBOARD</p>
+          <h1>Bus Location</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="route-select-wrap">
+            <span>Route</span>
+            <select id="route-select">
+              <option value="gobindaganj">Gobindaganj → Pundra University</option>
+              <option value="sherpur">Sherpur → Pundra University</option>
+              <option value="satmatha">Satmatha → Pundra University</option>
+              <option value="gabtoli">Gabtoli → Pundra University</option>
+            </select>
+          </label>
+          <span class="live-badge"><i></i> Live</span>
+        </div>
+      </header>
+
+      <section class="dash-grid">
+
+        <!-- LIVE MAP -->
+        <article class="card card-map" id="panel-map">
+          <div class="card-head">
+            <h2>Real-time bus location</h2>
+            <span class="updated-text" id="last-updated">updated just now</span>
+          </div>
+
+          <div id="bus-map" class="bus-map"></div>
+
+          <div class="map-stats">
+            <div><span class="map-stat-label">Bus</span><strong id="stat-bus">B-01</strong></div>
+            <div><span class="map-stat-label">Driver</span><strong id="stat-driver">Abdul Karim</strong></div>
+            <div><span class="map-stat-label">Speed</span><strong id="stat-speed">—</strong></div>
+            <div><span class="map-stat-label">ETA to your stop</span><strong id="stat-eta">—</strong></div>
+          </div>
+          <p class="map-disclaimer">Demo data — connect this panel to your GPS/tracker feed for real positions.</p>
+        </article>
+
+        <!-- SMS / ALERTS -->
+        <article class="card card-alerts" id="panel-alerts">
+          <div class="card-head">
+            <h2>Bus alerts</h2>
+            <span class="card-sub">SMS-style notifications</span>
+          </div>
+          <ul class="alert-list" id="alert-list">
+            <li class="alert-item unread">
+              <span class="alert-dot"></span>
+              <div>
+                <p class="alert-title">Bus B-01 is 5 min from Notun Bazar stop</p>
+                <p class="alert-time">Just now</p>
+              </div>
+            </li>
+            <li class="alert-item unread">
+              <span class="alert-dot"></span>
+              <div>
+                <p class="alert-title">Gobindaganj route running 10 min behind schedule</p>
+                <p class="alert-time">14 min ago</p>
+              </div>
+            </li>
+            <li class="alert-item unread">
+              <span class="alert-dot"></span>
+              <div>
+                <p class="alert-title">Driver for Sherpur route changed for today</p>
+                <p class="alert-time">1 hour ago</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- ADMIN NOTICES -->
+        <article class="card card-notices" id="panel-notices">
+          <div class="card-head">
+            <h2>Admin notices</h2>
+            <span class="card-sub">Posted by Transport Office</span>
+          </div>
+          <ul class="notice-list">
+            <li>
+              <span class="notice-date">01 Aug</span>
+              <div>
+                <p class="notice-title">Eid vacation bus schedule</p>
+                <p class="notice-body">Reduced service on all routes from 6–10 August. Check your route page for timing.</p>
+              </div>
+            </li>
+            <li>
+              <span class="notice-date">28 Jul</span>
+              <div>
+                <p class="notice-title">New stop added on Gabtoli route</p>
+                <p class="notice-body">A stop near the district hospital gate has been added for the morning trip.</p>
+              </div>
+            </li>
+            <li>
+              <span class="notice-date">22 Jul</span>
+              <div>
+                <p class="notice-title">Fare card renewal open</p>
+                <p class="notice-body">Renew your semester transport card at the Transport Office before 15 August.</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- BUS REPORT & BENEFITS -->
+        <article class="card card-report" id="panel-report">
+          <div class="card-head">
+            <h2>Bus report</h2>
+            <span class="card-sub">This week</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <strong>94%</strong>
+              <span>On-time trips</span>
+            </div>
+            <div class="stat-box">
+              <strong>18</strong>
+              <span>Trips today</span>
+            </div>
+            <div class="stat-box">
+              <strong>6 min</strong>
+              <span>Avg. wait time</span>
+            </div>
+            <div class="stat-box">
+              <strong>4</strong>
+              <span>Active buses</span>
+            </div>
+          </div>
+
+          <h3 class="benefits-title">Why ride tracked</h3>
+          <ul class="benefits-list">
+            <li>Know your bus's live location before you leave your room</li>
+            <li>Get an SMS-style alert before the bus reaches your stop</li>
+            <li>Every driver is verified and every route is monitored</li>
+            <li>Delays and route changes are announced instantly</li>
+          </ul>
+        </article>
+
+        <!-- DRIVER DIRECTORY -->
+        <article class="card card-directory" id="panel-directory">
+          <div class="card-head">
+            <h2>All buses &amp; drivers</h2>
+            <span class="card-sub">Live status across every route</span>
+          </div>
+          <div class="table-scroll">
+            <table class="driver-table">
+              <thead>
+                <tr>
+                  <th>Bus</th>
+                  <th>Driver</th>
+                  <th>Route</th>
+                  <th>Status</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>B-01</td>
+                  <td>Abdul Karim</td>
+                  <td>Gobindaganj → PUB</td>
+                  <td><span class="status-pill status-on-route">On route</span></td>
+                  <td>01700-000001</td>
+                </tr>
+                <tr>
+                  <td>B-02</td>
+                  <td>Mokbul Hossain</td>
+                  <td>Sherpur → PUB</td>
+                  <td><span class="status-pill status-at-stop">At stop</span></td>
+                  <td>01700-000002</td>
+                </tr>
+                <tr>
+                  <td>B-03</td>
+                  <td>Jahangir Alam</td>
+                  <td>Satmatha → PUB</td>
+                  <td><span class="status-pill status-delayed">Delayed</span></td>
+                  <td>01700-000003</td>
+                </tr>
+                <tr>
+                  <td>B-04</td>
+                  <td>Shahin Mia</td>
+                  <td>Gabtoli → PUB</td>
+                  <td><span class="status-pill status-idle">Idle</span></td>
+                  <td>01700-000004</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./script/dashboard.js" defer></script>
+</body>
+</html>
