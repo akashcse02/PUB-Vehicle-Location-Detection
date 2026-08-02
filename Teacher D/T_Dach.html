@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PUB Vehicle Location Detection — teacher dashboard" />
+  <title>Teacher Dashboard · PUB Vehicle Location Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Teacher D/styles/style.css" />
+</head>
+<body>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-control" />
+
+  <div class="shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/login/" alt="PUB logo" />
+        <span>PUB BUS Detection</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">NS</div>
+        <div class="profile-info">
+          <strong>Nusrat Sultana</strong>
+          <span>Dept. of CSE · Faculty</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#panel-map" class="side-link active"><span class="side-icon">◎</span> Live Map</a>
+        <a href="#panel-route" class="side-link"><span class="side-icon">▤</span> Route Info</a>
+        <a href="#panel-notice" class="side-link"><span class="side-icon">✉</span> Send Notice</a>
+        <a href="#panel-attendance" class="side-link"><span class="side-icon">▥</span> Attendance</a>
+        <a href="#panel-report" class="side-link"><span class="side-icon">◆</span> Bus Report</a>
+        <a href="#" class="side-link"><span class="side-icon">⚙</span> Settings</a>
+      </nav>
+
+      <a href="../index.html" class="sign-out">⏻ Sign out</a>
+    </aside>
+
+    <label for="nav-toggle" class="nav-scrim"></label>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+      <header class="topbar">
+        <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </label>
+
+        <div class="topbar-title">
+          <p class="eyebrow">TEACHER DASHBOARD</p>
+          <h1>Sherpur Route — live status</h1>
+        </div>
+
+        <span class="live-badge"><i></i> Live</span>
+      </header>
+
+      <section class="dash-grid">
+
+        <!-- 3D ANIMATED MAP -->
+        <article class="card card-map" id="panel-map">
+          <div class="card-head">
+            <h2>Real-time bus location</h2>
+            <span class="card-sub">Sherpur → Pundra University</span>
+          </div>
+
+          <div class="map3d-stage">
+            <div class="map3d-plane">
+              <svg viewBox="0 0 400 260" class="map3d-svg" preserveAspectRatio="none">
+                <path class="route-glow" d="M30,220 L120,180 L180,140 L250,110 L330,50" />
+                <path class="route-line" d="M30,220 L120,180 L180,140 L250,110 L330,50" />
+                <circle class="stop-node" cx="30" cy="220" r="5" />
+                <circle class="stop-node" cx="180" cy="140" r="5" />
+                <circle class="stop-node stop-node--end" cx="330" cy="50" r="7" />
+              </svg>
+              <div class="map3d-block block-a"></div>
+              <div class="map3d-block block-b"></div>
+              <div class="bus3d-marker"></div>
+            </div>
+
+            <div class="map3d-chip chip-live"><i></i> Tracking</div>
+            <div class="map3d-chip chip-bus">B-02 · Mokbul Hossain</div>
+            <div class="map3d-chip chip-eta">ETA 6 min</div>
+          </div>
+
+          <div class="map-stats">
+            <div><span>Bus</span><strong>B-02</strong></div>
+            <div><span>Driver</span><strong>Mokbul Hossain</strong></div>
+            <div><span>Seats free</span><strong>11 / 40</strong></div>
+            <div><span>Status</span><strong>On route</strong></div>
+          </div>
+        </article>
+
+        <!-- ROUTE INFO -->
+        <article class="card card-route" id="panel-route">
+          <div class="card-head">
+            <h2>Route info</h2>
+          </div>
+          <ul class="info-list">
+            <li><span>Route</span><strong>Sherpur → Pundra University</strong></li>
+            <li><span>Assigned bus</span><strong>B-02</strong></li>
+            <li><span>Driver</span><strong>Mokbul Hossain</strong></li>
+            <li><span>Pickup point</span><strong>Sherpur Bazaar Gate</strong></li>
+            <li><span>Usual departure</span><strong>7:40 AM</strong></li>
+          </ul>
+
+          <div class="sos-box">
+            <div>
+              <strong>Need urgent help?</strong>
+              <p>Report a breakdown, accident, or safety issue to the Transport Office instantly.</p>
+            </div>
+            <button type="button" class="sos-button" disabled>SOS Alert</button>
+          </div>
+        </article>
+
+        <!-- SEND NOTICE -->
+        <article class="card card-notice" id="panel-notice">
+          <div class="card-head">
+            <h2>Send a notice</h2>
+            <span class="card-sub">To Transport Office admin</span>
+          </div>
+          <form class="notice-form">
+            <label class="field">
+              <span>Subject</span>
+              <input type="text" placeholder="e.g. Bus delay on Sherpur route" disabled />
+            </label>
+            <label class="field">
+              <span>Message</span>
+              <textarea rows="3" placeholder="Describe the issue or request..." disabled></textarea>
+            </label>
+            <button type="button" class="send-button" disabled>Send to Admin</button>
+          </form>
+        </article>
+
+        <!-- ATTENDANCE -->
+        <article class="card card-attendance" id="panel-attendance">
+          <div class="card-head">
+            <h2>Boarding history</h2>
+            <span class="card-sub">Last 5 trips</span>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Date</th><th>Boarded</th><th>Route</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01 Aug</td><td>7:42 AM</td><td>Sherpur → PUB</td></tr>
+              <tr><td>31 Jul</td><td>7:38 AM</td><td>Sherpur → PUB</td></tr>
+              <tr><td>30 Jul</td><td>7:45 AM</td><td>Sherpur → PUB</td></tr>
+              <tr><td>29 Jul</td><td>—</td><td class="muted-cell">Not boarded</td></tr>
+              <tr><td>28 Jul</td><td>7:40 AM</td><td>Sherpur → PUB</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- BUS REPORT -->
+        <article class="card card-report" id="panel-report">
+          <div class="card-head">
+            <h2>Bus report</h2>
+            <span class="card-sub">Sherpur route · this month</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box"><strong>96%</strong><span>On-time</span></div>
+            <div class="stat-box"><strong>21</strong><span>Trips taken</span></div>
+            <div class="stat-box"><strong>4 min</strong><span>Avg. delay</span></div>
+            <div class="stat-box"><strong>1</strong><span>Missed trip</span></div>
+          </div>
+
+          <div class="bar-chart" aria-hidden="true">
+            <div class="bar" style="--h: 92%"><span>Mon</span></div>
+            <div class="bar" style="--h: 88%"><span>Tue</span></div>
+            <div class="bar" style="--h: 97%"><span>Wed</span></div>
+            <div class="bar" style="--h: 100%"><span>Thu</span></div>
+            <div class="bar" style="--h: 80%"><span>Fri</span></div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </div>
+
+</body>
+</html>

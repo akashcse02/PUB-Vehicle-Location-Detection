@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PUB Vehicle Location Detection — admin dashboard" />
+  <title>Admin Dashboard · PUB Vehicle Location Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-control" />
+
+  <div class="shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/login/icon.png" alt="PUB logo" />
+        <span>PUB · VLD</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">SA</div>
+        <div class="profile-info">
+          <strong>Shariful Alam</strong>
+          <span>Transport Office · Admin</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#panel-overview" class="side-link active"><span class="side-icon">◈</span> Overview</a>
+        <a href="#panel-map" class="side-link"><span class="side-icon">◎</span> Live Map</a>
+        <a href="#panel-notice" class="side-link"><span class="side-icon">✉</span> Notices</a>
+        <a href="#panel-users" class="side-link"><span class="side-icon">☺</span> User Accounts</a>
+        <a href="#panel-reports" class="side-link"><span class="side-icon">◆</span> Reports</a>
+        <a href="#panel-fleet" class="side-link"><span class="side-icon">▥</span> Routes &amp; Buses</a>
+        <a href="#" class="side-link"><span class="side-icon">⚙</span> Settings</a>
+      </nav>
+
+      <a href="../index.html" class="sign-out">⏻ Sign out</a>
+    </aside>
+
+    <label for="nav-toggle" class="nav-scrim"></label>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+      <header class="topbar">
+        <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </label>
+
+        <div class="topbar-title">
+          <p class="eyebrow">ADMIN DASHBOARD</p>
+          <h1>Transport control center</h1>
+        </div>
+
+        <span class="live-badge"><i></i> All systems live</span>
+      </header>
+
+      <!-- OVERVIEW STRIP -->
+      <section class="overview-strip" id="panel-overview">
+        <div class="ov-chip"><strong>4</strong><span>Active buses</span></div>
+        <div class="ov-chip"><strong>4</strong><span>Routes</span></div>
+        <div class="ov-chip"><strong>612</strong><span>Students</span></div>
+        <div class="ov-chip"><strong>48</strong><span>Teachers</span></div>
+        <div class="ov-chip"><strong>27</strong><span>Alerts sent today</span></div>
+        <div class="ov-chip"><strong>94%</strong><span>On-time rate</span></div>
+      </section>
+
+      <section class="dash-grid">
+
+        <!-- MULTI-ROUTE 3D MAP -->
+        <article class="card card-map" id="panel-map">
+          <div class="card-head">
+            <h2>Live map — all routes</h2>
+            <span class="card-sub">4 buses tracked</span>
+          </div>
+
+          <div class="map3d-stage">
+            <div class="map3d-plane">
+              <svg viewBox="0 0 400 260" class="map3d-svg" preserveAspectRatio="none">
+                <path class="route-glow route-teal" d="M20,240 L90,190 L150,150 L220,120 L300,60" />
+                <path class="route-line route-teal" d="M20,240 L90,190 L150,150 L220,120 L300,60" />
+                <path class="route-glow route-gold" d="M380,230 L310,185 L250,145 L225,120 L300,60" />
+                <path class="route-line route-gold" d="M380,230 L310,185 L250,145 L225,120 L300,60" />
+                <path class="route-glow route-rose" d="M40,60 L110,90 L170,110 L225,120 L300,60" />
+                <path class="route-line route-rose" d="M40,60 L110,90 L170,110 L225,120 L300,60" />
+                <circle class="stop-node stop-node--end" cx="300" cy="60" r="7" />
+              </svg>
+              <div class="bus3d-marker marker-teal"></div>
+              <div class="bus3d-marker marker-gold" style="animation-delay: -1.4s;"></div>
+              <div class="bus3d-marker marker-rose" style="animation-delay: -3s;"></div>
+              <div class="map3d-block block-a"></div>
+              <div class="map3d-block block-b"></div>
+            </div>
+
+            <div class="map3d-chip chip-live"><i></i> Tracking</div>
+            <div class="map3d-legend">
+              <span><i class="dot-teal"></i> Gobindaganj</span>
+              <span><i class="dot-gold"></i> Sherpur</span>
+              <span><i class="dot-rose"></i> Satmatha</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- NOTICE COMPOSER -->
+        <article class="card card-notice" id="panel-notice">
+          <div class="card-head">
+            <h2>Publish a notice</h2>
+            <span class="card-sub">Sent to students &amp; teachers</span>
+          </div>
+          <form class="notice-form">
+            <label class="field">
+              <span>Title</span>
+              <input type="text" placeholder="e.g. Eid vacation bus schedule" disabled />
+            </label>
+            <label class="field">
+              <span>Message</span>
+              <textarea rows="3" placeholder="Write the announcement..." disabled></textarea>
+            </label>
+            <div class="audience-row">
+              <label><input type="checkbox" checked disabled /> Students</label>
+              <label><input type="checkbox" checked disabled /> Teachers</label>
+              <label><input type="checkbox" disabled /> Drivers</label>
+            </div>
+            <button type="button" class="send-button" disabled>Publish Notice</button>
+          </form>
+
+          <ul class="mini-notice-list">
+            <li><span>01 Aug</span> Eid vacation bus schedule <i class="edit-dot"></i></li>
+            <li><span>28 Jul</span> New stop added on Gabtoli route <i class="edit-dot"></i></li>
+            <li><span>22 Jul</span> Fare card renewal open <i class="edit-dot"></i></li>
+          </ul>
+        </article>
+
+        <!-- USER ACCOUNTS -->
+        <article class="card card-users" id="panel-users">
+          <div class="card-head">
+            <h2>User accounts</h2>
+            <span class="card-sub">Total 668 registered</span>
+          </div>
+          <div class="user-rows">
+            <div class="user-row">
+              <span>Students</span>
+              <div class="user-bar"><i style="--w: 92%"></i></div>
+              <strong>612</strong>
+            </div>
+            <div class="user-row">
+              <span>Teachers</span>
+              <div class="user-bar"><i style="--w: 7%; --c: var(--gold)"></i></div>
+              <strong>48</strong>
+            </div>
+            <div class="user-row">
+              <span>Drivers</span>
+              <div class="user-bar"><i style="--w: 1%; --c: var(--rose)"></i></div>
+              <strong>4</strong>
+            </div>
+            <div class="user-row">
+              <span>Admins</span>
+              <div class="user-bar"><i style="--w: 0.5%; --c: var(--violet)"></i></div>
+              <strong>4</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- REPORTS -->
+        <article class="card card-reports" id="panel-reports">
+          <div class="card-head">
+            <h2>Delay reasons</h2>
+            <span class="card-sub">Last 30 days</span>
+          </div>
+          <ul class="reason-list">
+            <li><span>Traffic congestion</span>
+              <div class="reason-bar"><i style="--w:48%"></i></div><strong>48%</strong>
+            </li>
+            <li><span>Late departure</span>
+              <div class="reason-bar"><i style="--w:26%"></i></div><strong>26%</strong>
+            </li>
+            <li><span>Vehicle issue</span>
+              <div class="reason-bar"><i style="--w:14%"></i></div><strong>14%</strong>
+            </li>
+            <li><span>Weather</span>
+              <div class="reason-bar"><i style="--w:12%"></i></div><strong>12%</strong>
+            </li>
+          </ul>
+        </article>
+
+        <!-- ROUTES & BUSES MANAGEMENT -->
+        <article class="card card-fleet" id="panel-fleet">
+          <div class="card-head">
+            <h2>Routes &amp; buses</h2>
+            <span class="card-sub">Manage fleet assignments</span>
+          </div>
+          <div class="table-scroll">
+            <table class="fleet-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Bus</th>
+                  <th>Driver</th>
+                  <th>Capacity</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Gobindaganj → PUB</td>
+                  <td>B-01</td>
+                  <td>Abdul Karim</td>
+                  <td>40</td>
+                  <td><span class="status-pill status-on-route">On route</span></td>
+                  <td class="actions-cell"><button disabled>Edit</button><button class="danger" disabled>Remove</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Sherpur → PUB</td>
+                  <td>B-02</td>
+                  <td>Mokbul Hossain</td>
+                  <td>40</td>
+                  <td><span class="status-pill status-at-stop">At stop</span></td>
+                  <td class="actions-cell"><button disabled>Edit</button><button class="danger" disabled>Remove</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Satmatha → PUB</td>
+                  <td>B-03</td>
+                  <td>Jahangir Alam</td>
+                  <td>36</td>
+                  <td><span class="status-pill status-delayed">Delayed</span></td>
+                  <td class="actions-cell"><button disabled>Edit</button><button class="danger" disabled>Remove</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gabtoli → PUB</td>
+                  <td>B-04</td>
+                  <td>Shahin Mia</td>
+                  <td>36</td>
+                  <td><span class="status-pill status-idle">Idle</span></td>
+                  <td class="actions-cell"><button disabled>Edit</button><button class="danger" disabled>Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="add-route-button" disabled>+ Add new route</button>
+        </article>
+
+      </section>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,14 @@
   <title>PUB Vehicle Location Detection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./style/styles.css" />
 </head>
+
 <body>
- 
+
   <header class="topbar">
     <div class="topbar-brand">
       <img src="icon.png" alt="PUB logo" class="topbar-logo" />
@@ -20,7 +23,7 @@
     </div>
     <a href="#" class="topbar-help">Need help?</a>
   </header>
- 
+
   <section class="hero">
     <p class="eyebrow">LIVE CAMPUS TRANSIT</p>
     <h1>See Your Bus, <em>Live</em></h1>
@@ -28,7 +31,7 @@
       Real-time locations for every route running to Pundra University —
       built for students, teachers, drivers and staff.
     </p>
- 
+
     <div class="route-track" aria-hidden="true">
       <svg viewBox="0 0 1000 120" preserveAspectRatio="none" class="route-svg">
         <path class="route-path-bg" d="M20,70 L260,25 L500,85 L740,25 L980,70" />
@@ -41,7 +44,7 @@
       </svg>
       <div class="bus-marker"></div>
     </div>
- 
+
     <div class="stops-row">
       <span>Gobindaganj</span>
       <span>Sherpur</span>
@@ -50,34 +53,34 @@
       <span class="stop-arrival">Pundra University</span>
     </div>
   </section>
- 
+
   <main class="auth-wrap">
     <div class="auth-card">
- 
+
       <input class="mode-control" type="radio" name="auth-mode" id="sign-in-mode" checked />
       <input class="mode-control" type="radio" name="auth-mode" id="sign-up-mode" />
- 
+
       <div class="mode-switch" aria-label="Authentication mode">
         <span class="mode-slider"></span>
         <label for="sign-in-mode">Sign In</label>
         <label for="sign-up-mode">Sign Up</label>
       </div>
- 
+
       <div class="form-heading sign-in-heading">
         <h2>Welcome back</h2>
         <p>Choose your role and enter your details to view live bus locations.</p>
       </div>
- 
+
       <div class="form-heading sign-up-heading">
         <h2>Create your account</h2>
         <p>Choose your role and fill in your details to get started.</p>
       </div>
- 
+
       <input type="radio" name="role" id="student-role" class="role-control" checked />
       <input type="radio" name="role" id="teacher-role" class="role-control" />
       <input type="radio" name="role" id="driver-role" class="role-control" />
       <input type="radio" name="role" id="admin-role" class="role-control" />
- 
+
       <div class="role-pills" aria-label="User role">
         <span class="pill-indicator"></span>
         <label for="student-role">Student</label>
@@ -85,28 +88,28 @@
         <label for="driver-role">Driver</label>
         <label for="admin-role">Admin</label>
       </div>
- 
+
       <form class="auth-form" action="#" method="post">
- 
+
         <div class="sign-in-fields">
           <div class="field full-field">
             <label for="login-id">User ID</label>
             <input id="login-id" type="text" placeholder="Enter your ID" required />
           </div>
- 
+
           <div class="field full-field">
             <label for="login-password">Password</label>
             <input id="login-password" type="password" placeholder="Enter your password" required />
           </div>
- 
+
           <div class="form-options full-field">
             <label class="remember"><input type="checkbox" /> Keep me signed in</label>
             <a href="#">Forgot password?</a>
           </div>
         </div>
- 
+
         <div class="sign-up-fields">
- 
+
           <div class="student-fields role-fields">
             <div class="field">
               <label for="student-id">Student ID</label>
@@ -159,7 +162,7 @@
               </select>
             </div>
           </div>
- 
+
           <div class="teacher-fields role-fields">
             <div class="field">
               <label for="teacher-id">Teacher ID</label>
@@ -184,7 +187,7 @@
               </select>
             </div>
           </div>
- 
+
           <div class="driver-fields role-fields">
             <div class="field">
               <label for="driver-id">Driver ID</label>
@@ -213,7 +216,7 @@
               </select>
             </div>
           </div>
- 
+
           <div class="admin-fields role-fields">
             <div class="field full-field">
               <label for="admin-name">Administrator Name</label>
@@ -228,7 +231,7 @@
               <input id="admin-email" type="email" placeholder="admin@pub.ac.bd" />
             </div>
           </div>
- 
+
           <div class="common-register-fields">
             <div class="field">
               <label for="register-password">Password</label>
@@ -244,18 +247,18 @@
             </label>
           </div>
         </div>
- 
+
         <button class="submit-button" type="submit">
           <span class="sign-in-button-text">Continue</span>
           <span class="sign-up-button-text">Create account</span>
           <b>→</b>
         </button>
       </form>
- 
+
       <p class="support-text">Need help signing in? Contact the Transport Office.</p>
     </div>
   </main>
- <script src="./script.js" defer></script>
+  <script src="./script.js" defer></script>
 </body>
+
 </html>
- 
